@@ -1,0 +1,30 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+export enum Screen {
+  INICIO_SENTINEL = 'INICIO_SENTINEL',
+  EVALUACION_PSICOMETRICA = 'EVALUACION_PSICOMETRICA',
+  REGISTRO_ACTIVIDADES = 'REGISTRO_ACTIVIDADES',
+  REGISTRO_INTEGRANTES = 'REGISTRO_INTEGRANTES',
+  REPORTE_GENERAL = 'REPORTE_GENERAL',
+  INICIO_PANEL_CONTROL = 'INICIO_PANEL_CONTROL',
+  REGISTRO_INTEGRANTES_WEB = 'REGISTRO_INTEGRANTES_WEB',
+  REPORTE_GENERAL_WEB = 'REPORTE_GENERAL_WEB',
+  REGISTRO_ACTIVIDADES_WEB = 'REGISTRO_ACTIVIDADES_WEB',
+  EVALUACION_PSICOMETRICA_WEB = 'EVALUACION_PSICOMETRICA_WEB',
+  REPORTE_INCIDENCIAS = 'REPORTE_INCIDENCIAS',
+  REPORTE_INCIDENCIAS_WEB = 'REPORTE_INCIDENCIAS_WEB',
+}
+
+export type TransitionType = 'push' | 'push_back' | 'none';
+
+export interface ScreenProps {
+  onNavigate: (screen: Screen, transition: TransitionType) => void;
+}
+
+export interface NavigationState {
+  currentScreen: Screen;
+  transition: TransitionType;
+}
